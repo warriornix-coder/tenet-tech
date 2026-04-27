@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenet Tech | Digital Infrastructure for Established Indian Businesses</title>
+    <meta name="description" content="Tenet Tech sets up dealer portals, digital catalogues, and owner dashboards for established manufacturers, wholesalers, hospitals, builders, and trade businesses across India.">
+    <meta property="og:title" content="Tenet Tech">
+    <meta property="og:description" content="Cleaner orders. Better visibility. Stronger control.">
+    <meta name="theme-color" content="#0B1F33">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           DESIGN SYSTEM & VARIABLES
+           ========================================================================== */
+        :root {
+            --navy: #0B1F33;
+            --charcoal: #1F2933;
+            --gold: #C69A45;
+            --cream: #F7F4ED;
+            --steel: #446377;
+            --soft-grey: #E7E2D8;
+            --success: #2F6B4F;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Lora', serif;
+            
+            --transition: all 0.3s ease;
+            --shadow-subtle: 0 4px 20px rgba(11, 31, 51, 0.08);
+            --shadow-hover: 0 8px 30px rgba(11, 31, 51, 0.12);
+        }
+
+        /* ==========================================================================
+           RESET & BASE STYLES
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--charcoal);
+            line-height: 1.6;
+            background-color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--navy);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        @media (max-width: 768px) { .section-padding { padding: 48px 0; } }
+
+        .text-center { text-align: center; }
+        .text-navy { color: var(--navy); }
+        .text-gold { color: var(--gold); }
+        .text-cream { color: var(--cream); }
+        .text-steel { color: var(--steel); }
+        .bg-navy { background-color: var(--navy); color: var(--cream); }
+        .bg-cream { background-color: var(--cream); }
+        .bg-off-white { background-color: #FAFAF7; }
+        .bg-charcoal { background-color: var(--charcoal); color: var(--cream); }
+        
+        .eyebrow {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .editorial-accent { font-family: var(--font-serif); font-style: italic; color: var(--steel); }
+
+        /* ==========================================================================
+           BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--navy);
+            color: var(--cream);
+        }
+        .btn-primary:hover {
+            background-color: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-secondary {
+            background-color: var(--cream);
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+        }
+        .btn-secondary:hover {
+            background-color: var(--navy);
+            color: var(--cream);
+        }
+        
+        .btn-outline-cream {
+            background-color: transparent;
+            color: var(--cream);
+            border: 1.5px solid var(--cream);
+        }
+        .btn-outline-cream:hover {
+            background-color: var(--cream);
+            color: var(--navy);
+        }
+
+        /* ==========================================================================
+           ANIMATIONS
+           ========================================================================== */
+        .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================================================
+           1. STICKY NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(247, 244, 237, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(11, 31, 51, 0.05);
+        }
+        header.scrolled {
+            background: rgba(11, 31, 51, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        header.scrolled .logo span, header.scrolled .nav-links a { color: var(--cream); }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; transition: var(--transition); }
+        header.scrolled .nav-container { height: 64px; }
+
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+        .logo .t-navy { color: var(--navy); }
+        .logo .t-gold { color: var(--gold); }
+
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--charcoal); }
+        .nav-links a:hover { color: var(--gold); }
+        
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; z-index: 1001; }
+        .hamburger span { width: 24px; height: 2px; background-color: var(--navy); transition: var(--transition); }
+        header.scrolled .hamburger span { background-color: var(--cream); }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+                background: var(--navy); flex-direction: column; padding: 100px 32px 32px;
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1); transition: right 0.4s ease;
+                align-items: flex-start; gap: 24px;
+            }
+            .nav-links.open { right: 0; }
+            .nav-links a { color: var(--cream) !important; font-size: 1.125rem; }
+            .hamburger { display: flex; }
+            .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background-color: var(--cream); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background-color: var(--cream); }
+            .nav-btn-desktop { display: none; }
+        }
+
+        /* ==========================================================================
+           2. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            background-color: var(--navy);
+            background-image: radial-gradient(circle at 80% 20%, rgba(198, 154, 69, 0.15) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Offset for header */
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 60% 40%;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            color: var(--cream);
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero p.subhead {
+            color: rgba(247, 244, 237, 0.8);
+            font-size: clamp(18px, 2vw, 20px);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-ctas { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .hero-trust { color: var(--steel); font-size: 0.875rem; font-weight: 500; }
+
+        /* Mock UI Stack */
+        .ui-stack { position: relative; height: 400px; width: 100%; perspective: 1000px; }
+        .ui-card {
+            position: absolute;
+            width: 90%;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            font-size: 0.875rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        .ui-card-1 { top: 10%; left: 0; background: var(--cream); color: var(--charcoal); border-left: 4px solid var(--gold); z-index: 3; }
+        .ui-card-2 { top: 40%; right: 0; background: var(--navy); color: var(--cream); border: 1px solid rgba(255,255,255,0.1); z-index: 2; animation-delay: -2s; }
+        .ui-card-3 { bottom: 10%; left: 5%; background: white; color: var(--charcoal); z-index: 1; animation-delay: -4s; border: 1px solid var(--soft-grey); }
+        .ui-note { position: absolute; bottom: -30px; right: 0; color: var(--steel); font-size: 0.75rem; font-style: italic; }
+
+        .mock-title { font-weight: 700; margin-bottom: 8px; display: block; font-size: 0.95rem; }
+        .mock-detail { color: var(--steel); }
+        .ui-card-2 .mock-detail { color: rgba(247, 244, 237, 0.7); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @media (max-width: 992px) {
+            .hero { min-height: 80vh; padding-top: 100px; padding-bottom: 60px; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-right { display: none; } /* Hide complex stack on mobile, keep simple */
+        }
+
+        /* ==========================================================================
+           3. PAIN SECTION
+           ========================================================================== */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+            margin-bottom: 32px;
+        }
+
+        .pain-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--soft-grey);
+            transition: var(--transition);
+        }
+        .pain-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-subtle); }
+        
+        .pain-icon { color: var(--navy); margin-bottom: 16px; width: 24px; height: 24px; }
+        .pain-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--navy); }
+        .pain-desc { font-size: 0.875rem; color: var(--steel); }
+
+        @media (max-width: 1024px) { .pain-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .pain-grid { grid-template-columns: 1fr; } }
+
+        /* ==========================================================================
+           4. SOLUTIONS SECTION
+           ========================================================================== */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+            margin-bottom: 24px;
+        }
+
+        .solution-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 16px;
+            border: 1px solid var(--soft-grey);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .solution-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--navy); }
+        
+        .solution-card h3 { font-size: 1.5rem; margin-bottom: 16px; }
+        .solution-card .subhead { color: var(--steel); margin-bottom: 24px; min-height: 48px; }
+        
+        .feature-list { margin-bottom: 32px; flex-grow: 1; }
+        .feature-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+        }
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .solution-meta {
+            padding-top: 24px;
+            border-top: 1px solid var(--soft-grey);
+            margin-bottom: 24px;
+        }
+        .best-for { font-size: 0.875rem; color: var(--steel); margin-bottom: 12px; }
+        .price-from { font-weight: 700; color: var(--navy); }
+
+        @media (max-width: 992px) { .solutions-grid { grid-template-columns: 1fr; } .solution-card .subhead { min-height: auto; } }
+
+        /* ==========================================================================
+           5. INDUSTRIES SECTION
+           ========================================================================== */
+        .tabs-container { margin-top: 48px; }
+        .tab-strip {
+            display: flex;
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(247, 244, 237, 0.2);
+            margin-bottom: 32px;
+            scrollbar-width: none;
+        }
+        .tab-strip::-webkit-scrollbar { display: none; }
+        
+        .tab-btn {
+            color: rgba(247, 244, 237, 0.6);
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+        .tab-btn:hover { color: var(--cream); }
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .industry-card {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 40px;
+            color: var(--charcoal);
+        }
+        .industry-card h3 { color: var(--gold); margin-bottom: 16px; font-size: 1.25rem; }
+        .industry-card p { font-size: 1.125rem; margin-bottom: 24px; }
+        .industry-card .recom { font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .industry-card ul { display: flex; flex-wrap: wrap; gap: 12px; }
+        .industry-card li { background: white; padding: 6px 16px; border-radius: 20px; font-size: 0.875rem; border: 1px solid var(--soft-grey); color: var(--navy); font-weight: 500;}
+
+        /* ==========================================================================
+           6. FOUNDER & TRUST SECTION
+           ========================================================================== */
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .founder-photo-wrap { text-align: center; }
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: white;
+            border: 1.5px solid var(--navy);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--steel);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+        .founder-name { font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+        .founder-role { font-size: 0.875rem; color: var(--gold); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+
+        .founder-content p { margin-bottom: 24px; font-size: 1.05rem; }
+        
+        .trust-box {
+            background-color: var(--cream);
+            border: 1.5px solid var(--navy);
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 32px;
+        }
+        .trust-box ul li { margin-bottom: 8px; font-size: 0.95rem; font-weight: 500; color: var(--navy); }
+        .trust-box ul li:last-child { margin-bottom: 0; }
+
+        @media (max-width: 992px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } .photo-placeholder { max-width: 400px; margin: 0 auto 16px; } }
+
+        /* ==========================================================================
+           7. PROCESS SECTION
+           ========================================================================== */
+        .process-timeline {
+            display: flex;
+            gap: 24px;
+            margin-top: 64px;
+            margin-bottom: 32px;
+        }
+        
+        .process-step { flex: 1; position: relative; }
+        .step-number { font-size: 3.5rem; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 16px; opacity: 0.5; }
+        .process-step h4 { font-size: 1.25rem; margin-bottom: 12px; }
+        .process-step p { font-size: 0.95rem; color: var(--charcoal); }
+
+        @media (max-width: 768px) {
+            .process-timeline { flex-direction: column; gap: 48px; }
+            .process-step { border-left: 2px solid var(--soft-grey); padding-left: 24px; }
+            .step-number { font-size: 2.5rem; position: absolute; left: -24px; top: -10px; background: #FAFAF7; padding: 0 10px; }
+        }
+
+        /* ==========================================================================
+           8. PRICING PREVIEW
+           ========================================================================== */
+        .pricing-intro { max-width: 800px; margin-bottom: 48px; font-size: 1.1rem; }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--soft-grey);
+        }
+        .pricing-card h4 { font-size: 1.25rem; margin-bottom: 24px; border-bottom: 1px solid var(--soft-grey); padding-bottom: 16px; }
+        
+        .price-label { font-size: 0.875rem; color: var(--steel); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+        .price-main { font-size: 2.5rem; font-weight: 800; color: var(--gold); margin: 8px 0 24px; line-height: 1; }
+        
+        .price-list { margin-bottom: 24px; }
+        .price-list li { margin-bottom: 12px; font-size: 0.95rem; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--soft-grey); padding-bottom: 4px; }
+        .price-list span:first-child { color: var(--steel); }
+        .price-list span:last-child { font-weight: 600; color: var(--navy); }
+
+        .pricing-link { color: var(--navy); font-weight: 700; display: inline-flex; align-items: center; transition: var(--transition); }
+        .pricing-link:hover { color: var(--gold); gap: 8px; }
+
+        @media (max-width: 992px) {
+            .pricing-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 24px;
+                margin-right: -24px;
+                padding-right: 24px;
+                scrollbar-width: none; /* Firefox */
+            }
+            .pricing-grid::-webkit-scrollbar { display: none; }
+            .pricing-card { min-width: 85vw; scroll-snap-align: start; }
+        }
+
+        /* ==========================================================================
+           9. FAQ SECTION
+           ========================================================================== */
+        .faq-accordion { max-width: 800px; margin: 48px auto 0; }
+        
+        .faq-item { border-bottom: 1px solid var(--soft-grey); }
+        
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .faq-btn::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 400;
+            transition: transform 0.3s ease;
+        }
+        .faq-btn.active::after { transform: rotate(45deg); }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-content p { padding-bottom: 24px; color: var(--steel); font-size: 1rem; }
+
+        /* ==========================================================================
+           10. FINAL CTA SECTION
+           ========================================================================== */
+        .final-cta { text-align: center; }
+        .final-cta h2 { color: var(--cream); font-size: clamp(32px, 4vw, 48px); margin-bottom: 24px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .final-cta p { color: rgba(247, 244, 237, 0.8); font-size: 1.125rem; max-width: 600px; margin: 0 auto 40px; }
+        
+        .cta-buttons { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+        
+        .trust-pills { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .pill { background: rgba(255,255,255,0.1); padding: 6px 16px; border-radius: 20px; font-size: 0.875rem; color: var(--cream); font-weight: 500; }
+
+        /* ==========================================================================
+           11. FOOTER
+           ========================================================================== */
+        footer { padding: 80px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+        
+        .footer-logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; display: inline-block; }
+        .footer-logo .t-cream { color: var(--cream); }
+        .footer-logo .t-gold { color: var(--gold); }
+        
+        .footer-tagline { font-weight: 600; margin-bottom: 16px; color: var(--cream); }
+        .footer-story { color: rgba(247, 244, 237, 0.6); font-size: 0.95rem; max-width: 400px; }
+        
+        .footer-heading { font-size: 1rem; color: var(--cream); margin-bottom: 24px; font-weight: 700; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(247, 244, 237, 0.6); font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--gold); }
+        
+        .footer-contact li { margin-bottom: 12px; color: rgba(247, 244, 237, 0.6); font-size: 0.95rem; }
+        
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; color: rgba(247, 244, 237, 0.5); font-size: 0.875rem; flex-wrap: wrap; gap: 16px; }
+        .footer-legal a { margin-left: 16px; transition: var(--transition); }
+        .footer-legal a:hover { color: var(--cream); }
+
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+        /* ==========================================================================
+           MOBILE STICKY CTA
+           ========================================================================== */
+        .mobile-cta-bar {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 16px 24px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 900;
+        }
+        .mobile-cta-bar .btn { width: 100%; }
+        
+        @media (max-width: 768px) {
+            .mobile-cta-bar { display: block; }
+            body { padding-bottom: 80px; } /* Prevent footer hide */
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="t-navy">Tenet</span> <span class="t-gold">Tech</span>
+            </a>
+            
+            <nav class="nav-links" id="navMenu">
+                <a href="#home">Home</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#industries">Industries</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#process">Process</a>
+                <a href="#faqs">FAQs</a>
+                <a href="#audit" class="btn btn-primary nav-btn-mobile" style="display:none; margin-top: 20px; width: 100%; text-align: center;">Book a Free Audit</a>
+            </nav>
+
+            <a href="#audit" class="btn btn-primary nav-btn-desktop">Book a Free Audit</a>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-left reveal">
+                <span class="eyebrow">Digital Infrastructure for Established Businesses</span>
+                <h1>Stop Losing Orders, Enquiries, and Follow-Ups to WhatsApp Chaos.</h1>
+                <p class="subhead">Tenet Tech sets up dealer portals, digital catalogues, and owner dashboards for established manufacturers, wholesalers, hospitals, builders, institutes, and trade businesses across India.</p>
+                <div class="hero-ctas">
+                    <a href="#audit" class="btn btn-primary" style="background-color: var(--gold); color: var(--navy);">Book a Free Audit</a>
+                    <a href="#solutions" class="btn btn-outline-cream">View Solutions</a>
+                </div>
+                <p class="hero-trust">Founder-led audit &middot; Clear pricing &middot; Staff training included</p>
+            </div>
+            
+            <div class="hero-right reveal" style="transition-delay: 0.2s;">
+                <div class="ui-stack">
+                    <div class="ui-card ui-card-1">
+                        <span class="mock-title">New dealer order — ₹1,24,500</span>
+                        <span class="mock-detail">14 items &middot; Awaiting confirmation</span>
+                    </div>
+                    <div class="ui-card ui-card-2">
+                        <span class="mock-title">Quote request</span>
+                        <span class="mock-detail">Industrial valves catalogue &middot; 3 hours ago</span>
+                    </div>
+                    <div class="ui-card ui-card-3">
+                        <span class="mock-title">Owner dashboard</span>
+                        <span class="mock-detail">12 enquiries this week &middot; 4 follow-ups due</span>
+                    </div>
+                    <span class="ui-note">Example interface. Final system configured around your business.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-cream">
+        <div class="container">
+            <div class="reveal">
+                <span class="eyebrow">The Problem</span>
+                <h2 style="max-width: 700px; font-size: clamp(28px, 3vw, 40px); margin-bottom: 24px;">Your Business May Be Growing — But the System Behind It Is Holding It Back.</h2>
+                <p style="max-width: 800px; font-size: 1.125rem;">Most established businesses don't fail from lack of demand. They lose orders, enquiries, and follow-ups in scattered chats, manual lists, and Excel sheets that nobody updates.</p>
+            </div>
+
+            <div class="pain-grid reveal">
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <div class="pain-title">Orders scattered across WhatsApp</div>
+                    <div class="pain-desc">No single record of what's pending, paid, or delivered.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <div class="pain-title">Product details sent manually every time</div>
+                    <div class="pain-desc">Same PDFs and price lists shared again and again.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <div class="pain-title">Staff updates depend on phone calls</div>
+                    <div class="pain-desc">Owner makes five calls to know what's happening.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    <div class="pain-title">Customers can't find proper information</div>
+                    <div class="pain-desc">Website doesn't build trust before they call.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                    <div class="pain-title">Dealers keep asking the same questions</div>
+                    <div class="pain-desc">Catalogue, prices, stock — repeated daily.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div class="pain-title">Follow-ups are delayed or forgotten</div>
+                    <div class="pain-desc">Enquiries go cold because nobody owns them.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <div class="pain-title">No clear owner dashboard</div>
+                    <div class="pain-desc">What sold, what's pending, what needs attention — all in heads.</div>
+                </div>
+                <div class="pain-card">
+                    <svg class="pain-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <div class="pain-title">Registers and Excel create confusion</div>
+                    <div class="pain-desc">Different versions, different people, different numbers.</div>
+                </div>
+            </div>
+
+            <div class="text-center editorial-accent reveal">
+                "Most established businesses don't need complicated technology. They need simple digital systems built around how their business actually works."
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions" class="section-padding bg-off-white">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">Our Three Core Systems</span>
+                <h2 style="font-size: clamp(28px, 3vw, 40px);">Practical Digital Systems Built Around Real Business Problems</h2>
+            </div>
+
+            <div class="solutions-grid reveal">
+                <div class="solution-card">
+                    <h3>Dealer & Distributor Portal</h3>
+                    <p class="subhead">Move dealer orders, enquiries, and catalogues out of WhatsApp.</p>
+                    <ul class="feature-list">
+                        <li>Dealer login with OTP option</li>
+                        <li>Product catalogue and bulk order form</li>
+                        <li>Order status tracking</li>
+                        <li>Owner and staff admin panels</li>
+                        <li>Mobile-friendly access</li>
+                        <li>Optional dealer-specific pricing</li>
+                    </ul>
+                    <div class="solution-meta">
+                        <div class="best-for"><strong>Best for:</strong> Wholesalers, distributors, manufacturers, hardware suppliers, FMCG distributors, building material suppliers</div>
+                        <div class="price-from">Setup from ₹2,25,000</div>
+                    </div>
+                    <a href="#" onclick="console.log('Learn more clicked'); alert('Temporary success: Opening details...');" class="btn btn-secondary">Learn more &rarr;</a>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Digital Catalogue & B2B Website</h3>
+                    <p class="subhead">Turn your product list into a buyer-friendly online catalogue.</p>
+                    <ul class="feature-list">
+                        <li>Company profile website</li>
+                        <li>Product categories and detail pages</li>
+                        <li>RFQ and enquiry forms</li>
+                        <li>Inbound WhatsApp enquiry flow</li>
+                        <li>Brochure downloads</li>
+                        <li>Search, filters, mobile-friendly</li>
+                    </ul>
+                    <div class="solution-meta">
+                        <div class="best-for"><strong>Best for:</strong> Manufacturers, exporters, traders, hospitals, institutes, builders, agri businesses</div>
+                        <div class="price-from">Setup from ₹1,25,000</div>
+                    </div>
+                    <a href="#" onclick="console.log('Learn more clicked'); alert('Temporary success: Opening details...');" class="btn btn-secondary">Learn more &rarr;</a>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Owner Dashboard & Operations</h3>
+                    <p class="subhead">Know what's moving without calling five people.</p>
+                    <ul class="feature-list">
+                        <li>Enquiry, lead, and order summary</li>
+                        <li>Pending follow-ups view</li>
+                        <li>Dealer activity tracker</li>
+                        <li>Staff task and dispatch view</li>
+                        <li>Simple monthly reports</li>
+                        <li>Role-based access</li>
+                    </ul>
+                    <div class="solution-meta">
+                        <div class="best-for"><strong>Best for:</strong> Factories, distributors, large showrooms, multi-location businesses, service teams</div>
+                        <div class="price-from">Setup from ₹1,50,000</div>
+                    </div>
+                    <a href="#" onclick="console.log('Learn more clicked'); alert('Temporary success: Opening details...');" class="btn btn-secondary">Learn more &rarr;</a>
+                </div>
+            </div>
+            
+            <div class="text-center text-steel" style="font-size: 0.875rem;">
+                Each system is configured around your actual business — not a generic template forced on you.
+            </div>
+        </div>
+    </section>
+
+    <section id="industries" class="section-padding bg-navy">
+        <div class="container">
+            <div class="reveal">
+                <span class="eyebrow" style="color: var(--gold);">We Work With</span>
+                <h2 style="color: var(--cream); font-size: clamp(28px, 3vw, 40px); max-width: 800px;">Built for Established Businesses That Already Have Revenue but Need Better Systems</h2>
+            </div>
+
+            <div class="tabs-container reveal">
+                <div class="tab-strip" role="tablist">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-target="tab-mfg">Manufacturing</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-wholesale">Wholesale & Distribution</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-health">Healthcare</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-realestate">Real Estate</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-edu">Education</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="tab-agri">Agri & Export</button>
+                </div>
+
+                <div class="industry-card">
+                    <div id="tab-mfg" class="tab-content active" role="tabpanel">
+                        <h3>Manufacturing</h3>
+                        <p>B2B websites, factory profiles, RFQ systems, digital catalogues, and dispatch dashboards for manufacturers who want serious B2B enquiries.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>B2B website</li><li>Product catalogue</li><li>RFQ system</li><li>Factory profile pages</li><li>Dispatch tracker</li>
+                        </ul>
+                    </div>
+                    
+                    <div id="tab-wholesale" class="tab-content" role="tabpanel">
+                        <h3>Wholesale & Distribution</h3>
+                        <p>Dealer portals, bulk order systems, inventory views, and follow-up dashboards for distributors tired of WhatsApp chaos.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>Dealer portal</li><li>Bulk order form</li><li>Order tracking</li><li>Owner dashboard</li><li>Payment follow-up tracker</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-health" class="tab-content" role="tabpanel">
+                        <h3>Healthcare</h3>
+                        <p>Hospital and clinic websites, appointment systems, department pages, and local visibility for regional healthcare businesses.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>Hospital website</li><li>Appointment system</li><li>Doctor and department pages</li><li>Local search setup</li><li>Patient enquiry dashboard</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-realestate" class="tab-content" role="tabpanel">
+                        <h3>Real Estate</h3>
+                        <p>Project showcase websites, NRI enquiry forms, sales follow-up systems, and lead dashboards for builders.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>Project website</li><li>Lead capture forms</li><li>Sales CRM</li><li>WhatsApp enquiry routing</li><li>Follow-up tracker</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-edu" class="tab-content" role="tabpanel">
+                        <h3>Education</h3>
+                        <p>Institute websites, course pages, admission enquiry systems, and student follow-up dashboards for coaching and training businesses.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>Institute website</li><li>Course landing pages</li><li>Admission enquiry forms</li><li>Student follow-up tracker</li><li>Local visibility</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-agri" class="tab-content" role="tabpanel">
+                        <h3>Agri & Export</h3>
+                        <p>Export-ready websites, product catalogues, certification pages, and buyer enquiry systems for agri and food businesses.</p>
+                        <div class="recom">Recommended systems:</div>
+                        <ul>
+                            <li>Export website</li><li>Product catalogue</li><li>Certification pages</li><li>Buyer enquiry forms</li><li>Brochure downloads</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-cream">
+        <div class="container founder-grid reveal">
+            <div class="founder-photo-wrap">
+                <div class="photo-placeholder">
+                    Founder photo — Nicklesh [Surname]
+                </div>
+                <div class="founder-name">Nicklesh</div>
+                <div class="founder-role">Founder, Tenet Tech</div>
+            </div>
+            
+            <div class="founder-content">
+                <span class="eyebrow">Why Tenet Tech</span>
+                <h2 style="font-size: clamp(28px, 3vw, 40px); margin-bottom: 24px;">A Founder-Led Firm. Built on the Principle of Holding What Matters.</h2>
+                
+                <p>Tenet Tech was founded by Nicklesh, who has spent over a decade building digital systems and operating businesses across fintech and proptech. Tenet Tech extends that work into the established trade and services sector — the wholesalers, manufacturers, hospitals, and institutes that built India's economy and now need their operating layer brought into the present.</p>
+                
+                <p>Every engagement begins with a founder-led audit. Not a sales pitch — a genuine 30-minute conversation about how your business actually runs, where the bottlenecks are, and what would change if those bottlenecks were removed.</p>
+                
+                <p>We do not sell complicated technology where simple systems will do. We do not promise overnight growth. We do not run spam-based outreach. We build the digital infrastructure that holds your business together — and we stay alongside through the adoption phase, not just until launch.</p>
+
+                <div class="trust-box">
+                    <ul>
+                        <li>Tenet Technologies Private Limited</li>
+                        <li>Registered office: [City placeholder, India]</li>
+                        <li>GSTIN: To be added after registration</li>
+                        <li>WhatsApp: +91 [placeholder]</li>
+                        <li>Email: hello@tenettech.in</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section-padding bg-off-white">
+        <div class="container reveal">
+            <div class="text-center">
+                <span class="eyebrow">How We Work</span>
+                <h2 style="font-size: clamp(28px, 3vw, 40px);">Four Steps. No Confusion. No Surprises.</h2>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <h4>Business Audit</h4>
+                    <p>We sit with you for 30 minutes to understand how your business gets enquiries, takes orders, and tracks work today.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <h4>System Blueprint</h4>
+                    <p>We show you exactly what will be built — pages, forms, dashboards, workflows — before any work begins. Written scope, fixed quote.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <h4>Build & Train</h4>
+                    <p>We configure the system, populate it with your real products and data, and train your team so they actually use it.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <h4>Launch & Support</h4>
+                    <p>We go live, monitor early adoption, fix what needs fixing in the first 30 days, and stay alongside through ongoing support.</p>
+                </div>
+            </div>
+
+            <div class="text-center editorial-accent" style="margin-top: 32px;">
+                "The goal is not to build something complicated. The goal is to build something useful, simple, and adopted by your team."
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-padding bg-cream">
+        <div class="container reveal">
+            <span class="eyebrow">Starting Points</span>
+            <h2 style="font-size: clamp(28px, 3vw, 40px); margin-bottom: 24px;">Clear Pricing. Two Parts. No Hidden Costs.</h2>
+            <p class="pricing-intro">Every project has two cost components — a one-time setup investment for planning, building, training, and launch, and ongoing platform fees for cloud, hosting, messaging, and infrastructure. We explain both clearly before any work begins.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Dealer Portal</h4>
+                    <div class="price-label">Setup from</div>
+                    <div class="price-main">₹2,25,000</div>
+                    <ul class="price-list">
+                        <li><span>Platform fees</span> <span>from ₹15,000/mo</span></li>
+                        <li><span>Year-1 estimate</span> <span>from ₹4,05,000</span></li>
+                    </ul>
+                    <a href="#" class="pricing-link">Get detailed quote &rarr;</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h4>Digital Catalogue & B2B Website</h4>
+                    <div class="price-label">Setup from</div>
+                    <div class="price-main">₹1,25,000</div>
+                    <ul class="price-list">
+                        <li><span>Platform fees</span> <span>from ₹3,000/mo</span></li>
+                        <li><span>Year-1 estimate</span> <span>from ₹1,61,000</span></li>
+                    </ul>
+                    <a href="#" class="pricing-link">Get detailed quote &rarr;</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h4>Owner Dashboard</h4>
+                    <div class="price-label">Setup from</div>
+                    <div class="price-main">₹1,50,000</div>
+                    <ul class="price-list">
+                        <li><span>Platform fees</span> <span>from ₹5,000/mo</span></li>
+                        <li><span>Year-1 estimate</span> <span>from ₹2,10,000</span></li>
+                    </ul>
+                    <a href="#" class="pricing-link">Get detailed quote &rarr;</a>
+                </div>
+            </div>
+
+            <div class="text-steel" style="font-size: 0.875rem; margin-bottom: 24px; max-width: 800px;">
+                Final pricing depends on number of dealers, SKUs, users, integrations, training, and support requirements. Detailed pricing shared after the audit.
+            </div>
+            
+            <a href="#" class="btn btn-secondary">See full pricing &rarr;</a>
+        </div>
+    </section>
+
+    <section id="faqs" class="section-padding bg-off-white">
+        <div class="container reveal">
+            <div class="text-center">
+                <span class="eyebrow">Questions We Often Hear</span>
+                <h2 style="font-size: clamp(28px, 3vw, 40px);">Straight Answers Before the Audit</h2>
+            </div>
+
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">Will my staff be able to use this?</button>
+                    <div class="faq-content">
+                        <p>Yes. Every system is designed around your team's actual comfort level. We train the people who will use it daily — not just the owner — and review adoption 30 days after launch to simplify anything that's not working.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">Can you replace our registers and Excel sheets?</button>
+                    <div class="faq-content">
+                        <p>In most cases, yes. We first study your current process, then design a digital version your team can actually maintain. We don't force a generic template on you.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">What are platform and cloud fees?</button>
+                    <div class="faq-content">
+                        <p>These are the ongoing third-party costs needed to keep your system running — hosting, domain, email, WhatsApp Business API, payment gateways, storage. We explain each one before starting and keep major accounts under your ownership wherever possible.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">Do you build SaaS systems? Do you use AI?</button>
+                    <div class="faq-content">
+                        <p>Several of our systems — dealer portals, dashboards, catalogues — are delivered as cloud-based platforms with monthly platform fees. Where AI genuinely helps, like catalogue search or content drafting, we use it. We do not sell AI for its own sake. We build what helps the business.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">Can you help us get more enquiries?</button>
+                    <div class="faq-content">
+                        <p>Yes — through better websites, organized product information, local visibility, structured enquiry forms, and disciplined follow-up flows. We do not promise guaranteed leads or run spam-based outreach.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">My nephew can build this cheaper. Why pay you?</button>
+                    <div class="faq-content">
+                        <p>Your nephew can write code. The harder questions are: will your dealers actually use it, will your staff maintain it, will the system still be working in twelve months, and will somebody be available when something breaks at 9 PM on a Sunday? We sell a working business operation, not just code.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">What if we stop working with you later?</button>
+                    <div class="faq-content">
+                        <p>We provide complete handover — admin access, documentation, data exports where possible. Your domain, hosting, payment accounts, and Google profile remain under your ownership. You are never trapped.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" aria-expanded="false">How long does a typical project take?</button>
+                    <div class="faq-content">
+                        <p>A B2B website with catalogue typically launches in 4 weeks. A dealer portal takes 4-6 weeks. An owner dashboard takes 3-4 weeks. We share a written timeline at blueprint stage and stick to it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="audit" class="section-padding bg-navy final-cta">
+        <div class="container reveal">
+            <h2>Ready to Bring Your Business Operating Layer Into the Present?</h2>
+            <p>Book a free 30-minute audit. We'll diagnose where your business is losing time, orders, or visibility — and recommend the right system to fix it.</p>
+            
+            <div class="cta-buttons">
+                <a href="#" onclick="console.log('Audit requested'); alert('Temporary Success: Redirecting to booking flow.');" class="btn btn-primary" style="background-color: var(--gold); color: var(--navy);">Book a Free Audit</a>
+                <a href="#pricing" class="btn btn-outline-cream">View Pricing</a>
+            </div>
+
+            <div class="trust-pills">
+                <span class="pill">Founder-led audit</span>
+                <span class="pill">Written scope before work begins</span>
+                <span class="pill">Staff training included</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-charcoal">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">
+                        <span class="t-cream">Tenet</span> <span class="t-gold">Tech</span>
+                    </a>
+                    <div class="footer-tagline">Cleaner orders. Better visibility. Stronger control.</div>
+                    <p class="footer-story">A tenet is a principle held firmly. Tenet Tech builds the digital infrastructure that holds established Indian businesses together so orders, follow-ups, and visibility stop disappearing into WhatsApp and memory.</p>
+                </div>
+                
+                <div>
+                    <div class="footer-heading">Navigation</div>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#industries">Industries</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#process">Process</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                        <li><a href="#audit" style="color: var(--gold);">Book Audit</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="footer-heading">Contact</div>
+                    <ul class="footer-contact">
+                        <li>Tenet Technologies Private Limited</li>
+                        <li>City placeholder, India</li>
+                        <li>WhatsApp: +91 [placeholder]</li>
+                        <li>Email: hello@tenettech.in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>&copy; 2026 Tenet Technologies Private Limited. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-cta-bar">
+        <a href="#audit" class="btn btn-primary" style="background-color: var(--gold); color: var(--navy);">Book a Free Audit</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Sticky Navigation
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = navMenu.querySelectorAll('a');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('open');
+            });
+
+            // Close mobile menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('open');
+                });
+            });
+
+            // 3. Smooth Scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // 4. Industry Tabs
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active to clicked
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // 5. FAQ Accordion
+            const faqBtns = document.querySelectorAll('.faq-btn');
+            
+            faqBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isOpen = this.classList.contains('active');
+
+                    // Close all others
+                    faqBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-expanded', 'false');
+                        b.nextElementSibling.style.maxHeight = null;
+                    });
+
+                    // If wasn't open, open it
+                    if (!isOpen) {
+                        this.classList.add('active');
+                        this.setAttribute('aria-expanded', 'true');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // 6. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+            
+        });
+    </script>
+</body>
+</html>
